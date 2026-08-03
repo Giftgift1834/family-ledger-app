@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --fl-bg: #FBF8F2;
+  --fl-sidebar: #EFE6D6;
+  --fl-text: #2E2A22;
+  --fl-accent: #8B5E34;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+  background: var(--fl-bg);
+  color: var(--fl-text);
+  margin: 0;
+  padding: 0;
+}
+
+.font-heading {
+  font-family: 'Chonburi', 'Sarabun', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', monospace;
+}
