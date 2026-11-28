@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { LayoutDashboard, Package, Wallet, ShoppingCart, TrendingUp, Banknote, PieChart, Bell } from 'lucide-react';
+import { LayoutDashboard, Package, Wallet, ShoppingCart, TrendingUp, Banknote, PieChart, Bell, LogOut } from 'lucide-react';
 import { useEntityData, useListData } from './lib/useSheetData';
 
 import Dashboard from './components/Dashboard';
@@ -33,9 +33,13 @@ function daysUntil(dateStr) {
 export default function App() {
   const [tab, setTab] = useState('dashboard');
 
-  useEffect(() => {
-    fetch('/api/setup', { method: 'POST' }).catch(() => {});
-  }, []);
+  async function handleLogout() {
+    try {
+      await fetch('/api/auth', { method: 'DELETE' });
+    } finally {
+      window.location.assign('/login');
+    }
+  }
 
   const products = useEntityData('products');
   const categories = useEntityData('categories', 'key');
@@ -94,6 +98,7 @@ export default function App() {
 
         <div className="mt-auto px-5 pt-6 text-[11px] text-[#8B7E68] leading-relaxed">
           ปลา · ไข่ไก่ · ผัก<br />ระบบบัญชีธุรกิจครอบครัว
+          <button onClick={handleLogout} className="mt-4 flex items-center gap-2 text-sm text-[#8B5E34] hover:opacity-70"><LogOut size={15} /> ออกจากระบบ</button>
         </div>
       </aside>
 
