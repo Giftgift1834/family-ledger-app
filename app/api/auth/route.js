@@ -1,22 +1,21 @@
 import { NextResponse } from 'next/server';
+import { clearSessionCookie, requireSameOrigin, setSessionCookie, verifyAppPassword } from '../../../lib/serverAuth';
 
 export async function POST(request) {
-  const { password } = await request.json();
-
-  if (password === process.env.APP_PASSWORD) {
-    const response = NextResponse.json({ success: true });
-    response.cookies.set('fl_auth', 'family_ledger_ok', {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 60 * 60 * 24 * 7,
-      path: '/',
-    });
-    return response;
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
+  let body;
+  try { body = await request.json(); } catch {
+    return NextResponse.json({ success: false, error: 'Invalid request' }, { status: 400 });
   }
+  if (!verifyAppPassword(body?.password)) {
+    return NextResponse.json({ success: false, error: 'รหัสผ่านไม่ถูกต้อง' }, { status: 401 });
+  }
+  return setSessionCookie(NextResponse.json({ success: true }));
+}
 
-  return NextResponse.json(
-    { success: false, error: 'รหัสผ่านไม่ถูกต้อง' },
-    { status: 401 }
-  );
+export async function DELETE(request) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
+  return clearSessionCookie(NextResponse.json({ success: true }));
 }
