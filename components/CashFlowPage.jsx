@@ -81,7 +81,7 @@ export default function CashFlowPage({ cashflow }) {
       const res = await fetch('/api/drive/upload', { method: 'POST', body: fd });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || 'อัปโหลดไม่สำเร็จ');
-      setForm(f => ({ ...f, slipUrl: data.previewUrl || data.viewLink }));
+      setForm(f => ({ ...f, slipUrl: data.previewUrl }));
     } catch (err) {
       setUploadError('อัปโหลดสลิปไม่สำเร็จ กรุณาลองใหม่ (เช็คการเชื่อมต่ออินเทอร์เน็ต)');
     } finally {
