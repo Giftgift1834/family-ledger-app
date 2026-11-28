@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { LayoutDashboard, Package, Wallet, ShoppingCart, TrendingUp, Banknote, PieChart, Bell, LogOut } from 'lucide-react';
 import { useEntityData, useListData } from './lib/useSheetData';
 
