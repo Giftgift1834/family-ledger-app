@@ -17,18 +17,19 @@ export default function LoginPage() {
     setLoading(true);
     setError('');
 
-    const res = await fetch('/api/auth', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password }),
-    });
-
-    const data = await res.json();
-    if (data.success) {
-      router.push('/');
+    try {
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error('login failed');
+      router.replace('/');
       router.refresh();
-    } else {
-      setError('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่');
+    } catch {
+      setError('เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบรหัสผ่านและลองอีกครั้ง');
+    } finally {
       setLoading(false);
     }
   }
